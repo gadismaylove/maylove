@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Joglo Wisata</title>
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <link rel="stylesheet" type="text/css" href="assets/style.css">
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg sticky-top"
+        style="background-image: url('assets/header.jpg'); background-size: cover; background-position: center; background-repeat: no-repeat;">
+        <div class="container">
+            <a class="navbar-brand text-white" href="index.html">
+                HII! WELCOME TO JOGLO WISATA
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <div class="navbar-nav ms-auto">
+                    <a class="nav-link text-white" href="index.html">Beranda</a>
+                    <a class="nav-link text-white" href="index.html#tentang">Tentang Kami</a>
+                    <a class="nav-link text-white" href="index.html#layanan">Paket</a>
+                    <a class="nav-link text-white" href="index.html#testimoni">Testimoni</a>
+                    <a class="nav-link text-white" href="index.html#kontak">Kontak</a>
+                    <a class="nav-link text-white" href="login.html">Logout</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+    
+    <section
+    style="min-height: 90vh; background-image: url('assets/orange-background.webp'); background-size: cover; background-position: center;">
+    <div class="container py-5">
+
+            <div class="text-center mb-4">
+                <h1 style="font-weight: 900; color: #2d3e50; font-size: 2.5rem;">Riwayat Perjalanan</h1>
+                <p style="font-weight: 700; color: #2d3e50;">Data pemesanan paket wisata</p>
+            </div>
+
+            <div
+                style="background: white; border-radius: 20px; padding: 30px; box-shadow: 0 8px 30px rgba(0,0,0,0.15);">
+
+                <button class="btn mb-3 text-white fw-bold"
+                    style="background: #2d3e50; border-radius: 12px; padding: 10px 24px;" onclick="tambahData()">+
+                    Tambah Data</button>
+
+                <div class="table-responsive">
+                    <table class="table table-bordered align-middle text-center">
+                        <thead style="background: #2d3e50; color: white;">
+                            <tr>
+                                <th>No</th>
+                                <th>Nama</th>
+                                <th>Paket Wisata</th>
+                                <th>Tanggal</th>
+                                <th>Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody id="isiTabel">
+                            <tr>
+                                <td>1</td>
+                                <td>gadis</td>
+                                <td>Paket Bali</td>
+                                <td>26 Mei 2026</td>
+                                <td><button class="btn btn-danger btn-sm" onclick="hapusData(this)">Hapus</button></td>
+                            </tr>
+                            <tr>
+                                <td>2</td>
+                                <td>keysia</td>
+                                <td>Paket Bandung</td>
+                                <td>9 maret 2026</td>
+                                <td><button class="btn btn-danger btn-sm" onclick="hapusData(this)">Hapus</button></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="text-center mt-4">
+                    <button class="btn fw-bold"
+                        style="background: white; border: 2px solid #2d3e50; border-radius: 12px; padding: 14px 80px; font-size: 1.2rem;"
+                        onclick="window.location.href='index.html'">selesai</button>
+                    </div>
+
+            </div>
+        </div>
+    </section>
+
+    <footer class="navbar navbar-expand-lg"
+    style="background-image: url('assets/header.jpg'); background-size: cover; background-position: center; background-repeat: no-repeat;">
+    <div class="container">
+        <p class="text-white mb-0">&copy; UKK_GADIS PAKET D</p>
+        <p class="text-white mb-0">JOGLO WISATA</p>
+    </div>
+</footer>
+
+    <script src="js/bootstrap.bundle.min.js"></script>
+    <script>
+    function hapusData(btn) {
+        if (confirm('Yakin hapus data ini?')) {
+            btn.closest('tr').remove();
+            nomorUrut();
+        }
+    }
+
+        function nomorUrut() {
+            const baris = document.querySelectorAll('#isiTabel tr');
+            baris.forEach((tr, i) => {
+                tr.cells[0].textContent = i + 1;
+            });
+        }
+
+        function tambahData() {
+            const nama = prompt('Masukan nama:');
+            const paket = prompt('Masukan paket wisata:');
+            const tanggal = prompt('Masukan tanggal:');
+
+            if (nama && paket && tanggal) {
+                const tbody = document.getElementById('isiTabel');
+                const no = tbody.rows.length + 1;
+                const baris = `<tr>
+                    <td>${no}</td>
+                    <td>${nama}</td>
+                    <td>${paket}</td>
+                    <td>${tanggal}</td>
+                    <td><button class="btn btn-danger btn-sm" onclick="hapusData(this)">Hapus</button></td>
+                    </tr>`;
+                    tbody.insertAdjacentHTML('beforeend', baris);
+                }
+            }
+            </script>
+
+</body>
+<html>
